@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aniversario - Jheferson & Nicole</title>
+<style>
+  :root{
+    --pink:#FFC0CB;
+    --beige:#f0e6d2;
+    --text:#5c5c5c;
+    --accent:#d14b72;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Georgia, serif;
+    background:var(--beige);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    text-align:center;
+    overflow-x:hidden;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0;
+    background:var(--pink);
+    padding:10px 16px;
+    display:flex; justify-content:center; gap:18px;
+    z-index:60; box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  }
+  nav a{ color:#fff; text-decoration:none; font-weight:700; font-size:1rem; }
+  header{
+    margin-top:64px;
+    background:var(--pink);
+    color:#fff; padding:56px 18px; position:relative; overflow:hidden;
+  }
+  .header-bg{ position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1517457210137-567a149c4908?q=80'); background-size:cover; background-position:center; filter:brightness(.65) blur(1.5px); z-index:0;}
+  header .content{position:relative; z-index:2; max-width:900px; margin:0 auto}
+  header h1{font-size:2.6rem; margin:0}
+  header h2{font-size:1.25rem; margin:6px 0 0; font-weight:400}
+
+  /* SECTION BASE */
+  .section{ padding:48px 18px; max-width:1100px; margin:0 auto; transition:all .6s; opacity:0; transform:translateY(18px);}
+  .visible{opacity:1; transform:translateY(0)}
+  .section-title{ color:var(--pink); font-size:1.8rem; margin-bottom:18px; }
+
+  /* CARTA (8 meses) */
+  .card{
+    background:#fff; border-radius:14px; padding:22px; text-align:left;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08); border:1px solid rgba(209,75,114,0.06);
+  }
+  .card p{ margin:12px 0; line-height:1.6; font-style:italic; }
+
+  /* MARCO ESPECIAL */
+  .marco{ max-width:360px; margin:0 auto; }
+  .marco-frame{ border:8px solid var(--pink); border-radius:18px; padding:8px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.12) }
+  .marco-frame img{ width:100%; border-radius:12px; display:block; height: auto; object-fit:cover; }
+  .marco-phrase{ margin-top:12px; color:var(--accent); font-weight:700; font-style:italic; }
+
+  /* GALERÍA centrada con 3 imágenes iguales */
+  .insta-wrap{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:12px; }
+  .insta-thumb{ width:220px; height:220px; border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.12); cursor:pointer; transition:transform .25s, box-shadow .25s; }
+  .insta-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .insta-thumb:hover{ transform:translateY(-6px); box-shadow:0 12px 28px rgba(0,0,0,0.18); }
+
+  /* SLIDER (Momentos especiales) - una imagen grande por vista */
+  .slider-wrapper{ max-width:900px; margin:0 auto; position:relative; border-radius:16px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.18) }
+  .slider-track{ display:flex; transition:transform .6s ease; }
+  .slide{ flex:0 0 100%; width:100%; height:520px; }
+  .slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .slider-btn{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,192,203,0.9); border:none; width:44px; height:44px; border-radius:50%; font-size:20px; color:#fff; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.2) }
+  #prev{ left:12px } #next{ right:12px }
+
+  /* LIGHTBOX */
+  #lightbox{ position:fixed; inset:0; background:rgba(0,0,0,0.85); display:none; align-items:center; justify-content:center; z-index:120; }
+  #lightbox img{ max-width:94%; max-height:90%; border-radius:12px; box-shadow:0 12px 36px rgba(0,0,0,0.6); }
+
+  /* WELCOME SCREEN */
+  #welcome{ position:fixed; inset:0; background:linear-gradient(180deg, rgba(255,192,203,0.95), rgba(240,230,210,0.95)); z-index:150; display:flex; align-items:center; justify-content:center; padding:32px; text-align:center }
+  #welcome .box{ background:#fff; padding:28px; border-radius:18px; box-shadow:0 20px 50px rgba(0,0,0,0.18); max-width:420px }
+  #welcome button{ background:var(--pink); color:#fff; border:none; padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer }
+
+  /* FLOATING / CONTROLS */
+  .floating-btn{ position:fixed; right:18px; bottom:18px; background:var(--pink); color:#fff; padding:10px 14px; border-radius:999px; box-shadow:0 10px 26px rgba(0,0,0,0.18); cursor:pointer; z-index:80 }
+  .dark-toggle{ position:fixed; right:18px; top:14px; background:#fff0; border:none; font-size:20px; cursor:pointer; z-index:80; color:#fff }
+
+  /* hearts floating */
+  .floating-heart{ position:fixed; bottom:-40px; font-size:22px; color:var(--accent); opacity:0.9; pointer-events:none; animation:floatUp 4s linear forwards; z-index:40 }
+  @keyframes floatUp{ from{transform: translateY(0) } to{ transform: translateY(-130vh); opacity:0 } }
+
+  /* RESPONSIVE tweaks */
+  @media (max-width:860px){
+    .slide{ height:420px }
+    .insta-thumb{ width:170px; height:170px }
+  }
+  @media (max-width:520px){
+    header h1{ font-size:1.8rem }
+    .slide{ height:300px }
+    .insta-thumb{ width:140px; height:140px }
+    nav{ gap:10px; padding:8px }
+  }
+
+  /* DARK MODE */
+  .dark{ background:#0f0f12; color:#f6e6ee }
+  .dark header{ background:#2b0f14 }
+  .dark nav{ background:#2b0f14 }
+  .dark .card, .dark .marco-frame{ background:#1a1a1a; border-color: rgba(255,255,255,0.03) }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#mensaje">Mensaje</a>
+  <a href="#momentos">Momentos</a>
+  <a href="#galeria">Galería</a>
+  <a href="#musica">Canción</a>
+</nav>
+
+<header id="inicio">
+  <div class="header-bg" aria-hidden="true"></div>
+  <div class="content">
+    <h1>Nuestro Amor</h1>
+    <h2>Jheferson & Nicole</h2>
+    <p>Siempre juntos, siempre nosotros.</p>
+  </div>
+</header>
+
+<!-- MENSAJE -->
+<section id="mensaje" class="section">
+  <h3 class="section-title">Para ti, Nicole</h3>
+  <div class="card">
+    <p>Mi niña hermosa... Te amo con todo mi corazón. Gracias por llegar a mi vida y llenarla de luz.</p>
+  </div>
+</section>
+
+<!-- CARTA 8 MESES -->
+<section id="momentos" class="section">
+  <h3 class="section-title">Carta por Nuestros 8 Meses</h3>
+  <div class="card carta-8m" style="opacity:0; transform:translateY(12px);">
+    <p>Probablemente no lleguemos a 8 meses, pero igual quiero darte este detalle, no es mucho pero sera el ultimo, creas o no
+        me gusto todo este tiempo que pasamos, lo vivi como si fuera la primera vez y es la primera vez
+        que hago este tipo de cosas, capaz a ti no te gusten porque no es caro, pero lleva tiempo..
+       Esto ya lo venia haciendo hace un tiempito atras porque te dije que queria mejorar la pagina y paso a paso lo toy haciendo
+      No he hecho ni mi pagina del proyecto y te ando haciendo paginas a ti, jaja que locura, no pense que conectaria tan bien contigo
+    y creas o no me duele todo las cosas que haces o dices y tu misma te habras dado cuenta que por fuera 
+podre ser una persona mala o fria como muchas personas piensan pero por dentro soy sensible.</p>
+    <p>Gracias por tu paciencia, tu cariño y por hacerme sentir tan especial. </p>
+    <p>Si en algun momento me necesitas ya sabes mi numero, hay un respeto que te guardo por considerarte el amor de mi vida.
+        Espero que te cuides mucho y cumplas tu meta, Exitos.
+    </p>
+    <p style="text-align:right; font-weight:700; color:var(--accent)">Con todo mi amor,<br>Jheferson</p>
+  </div>
+
+  <!-- SLIDER: Momentos especiales (imagen grande) -->
+  <div style="height:28px"></div>
+  <div class="slider-wrapper" aria-hidden="false">
+    <div class="slider-track" id="track">
+      <div class="slide"><img src="4imagen.jpg" alt="Momento 1"></div>
+      <div class="slide"><img src="5imagen.jpg" alt="Momento 2"></div>
+      
+    </div>
+    <button id="prev" class="slider-btn" aria-label="Anterior">❮</button>
+    <button id="next" class="slider-btn" aria-label="Siguiente">❯</button>
+  </div>
+</section>
+
+<!-- MARCO ESPECIAL CON FOTO Y FRASE -->
+<section class="section">
+  <h3 class="section-title">Para Mi Niña</h3>
+  <div class="marco">
+    <div class="marco-frame">
+      <img src="6imagen.jpg" alt="Foto especial">
+    </div>
+    <p class="marco-phrase">"Que nadie te quite esa hermosa mirada que me vuelve loco, ni te quite esa sonrisa que me hace feliz."</p>
+  </div>
+</section>
+
+<!-- GALERÍA centrada (3 imágenes, mismo tamaño) -->
+<section id="galeria" class="section">
+  <h3 class="section-title">Nuestra Galería</h3>
+  <div class="insta-wrap">
+    <div class="insta-thumb"><img src="2imagen.jpg" alt=""></div>
+    <div class="insta-thumb"><img src="1imagen.jpg" alt=""></div>
+    <div class="insta-thumb"><img src="3imagen.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()" role="dialog" aria-hidden="true">
+  <img id="lb-img" src="" alt="Ampliación">
+</div>
+
+<!-- MÚSICA -->
+<section id="musica" class="section">
+  <h3 class="section-title">La ultima que te dedico.</h3>
+  <audio id="bg-audio" controls preload="none">
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+</section>
+
+<!-- CONTROLS -->
+<button id="toggle-dark" class="dark-toggle" title="Modo oscuro">🌙</button>
+<button id="to-top" class="floating-btn" title="Ir arriba">⬆</button>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome" aria-hidden="false">
+  <div class="box">
+    <h2>Bienvenida, mi amor 💖</h2>
+    <p>Gracias por 8 meses maravillosos</p>
+    <button id="enter">Entrar</button>
+  </div>
+</div>
+
+<!-- hearts container (hearts are created dynamically) -->
+
+<script>
+/* Basic intersection reveal */
+document.addEventListener('DOMContentLoaded', () => {
+  const secs = document.querySelectorAll('.section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.18});
+  secs.forEach(s => obs.observe(s));
+
+  /* animate carta 8m */
+  const carta = document.querySelector('.carta-8m');
+  setTimeout(()=>{ if(carta){ carta.style.opacity='1'; carta.style.transform='translateY(0)'; } }, 400);
+
+  /* welcome screen */
+  const welcome = document.getElementById('welcome');
+  document.getElementById('enter').addEventListener('click', () => {
+    welcome.style.transition = 'opacity .8s ease';
+    welcome.style.opacity = '0';
+    setTimeout(()=> welcome.remove(), 800);
+  });
+
+  /* dark mode toggle */
+  const toggle = document.getElementById('toggle-dark');
+  toggle.addEventListener('click', () => document.body.classList.toggle('dark'));
+
+  /* to-top */
+  document.getElementById('to-top').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* floating hearts */
+  setInterval(()=> {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = '❤';
+    h.style.left = (Math.random()*85+5) + 'vw';
+    h.style.fontSize = (14 + Math.random()*18) + 'px';
+    document.body.appendChild(h);
+    setTimeout(()=> h.remove(), 4200);
+  }, 900);
+
+  /* LIGHTBOX for gallery thumbs and slider images */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  function openLightbox(src){
+    lbImg.src = src; lightbox.style.display='flex'; lightbox.setAttribute('aria-hidden','false');
+  }
+  window.closeLightbox = function(){ lightbox.style.display='none'; lightbox.setAttribute('aria-hidden','true'); lbImg.src=''; }
+
+  // attach to gallery thumbs
+  document.querySelectorAll('.insta-thumb img').forEach(img => {
+    img.addEventListener('click', ()=> openLightbox(img.src));
+  });
+
+  // attach slider images to open lightbox on click
+  document.querySelectorAll('.slide img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', ()=> openLightbox(img.src));
+  });
+});
+
+/* SLIDER logic (one big image per view) */
+(function(){
+  const track = document.getElementById('track');
+  const slides = Array.from(track.children);
+  let index = 0;
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+
+  function go(i){
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  }
+  prev.addEventListener('click', ()=> go(index-1));
+  next.addEventListener('click', ()=> go(index+1));
+
+  // autoplay
+  let autoplay = setInterval(()=> go(index+1), 4200);
+  // pause on hover
+  document.querySelector('.slider-wrapper').addEventListener('mouseenter', ()=> clearInterval(autoplay));
+  document.querySelector('.slider-wrapper').addEventListener('mouseleave', ()=> autoplay = setInterval(()=> go(index+1), 4200));
+})();
+
+/* Accessibility: close lightbox with Esc */
+document.addEventListener('keydown', (e)=> {
+  const lightbox = document.getElementById('lightbox');
+  if(e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
+});
+</script>
+</body>
+</html>
